@@ -52,6 +52,6 @@ async function laden() {
   if (erst) kanzlei(); else if (!document.querySelector('dialog[open]')) kanzlei(true);
 }
 wortmarke(LOGOS.dicon, 'awicontaxDiCon'); kanzlei();
-schluessel = decodeURIComponent(location.hash.slice(1)); if (schluessel) { try { localStorage.setItem('zugang', schluessel); } catch { /* egal */ } history.replaceState(null, '', location.pathname); } else { try { schluessel = localStorage.getItem('zugang') || ''; } catch { /* egal */ } }
-laden(); setInterval(() => { if (geladen && !document.hidden) laden(); }, 8000); addEventListener('focus', () => geladen && laden());
+const anmelden = () => { schluessel = decodeURIComponent(location.hash.slice(1)); if (schluessel) { try { localStorage.setItem('zugang', schluessel); } catch { /* egal */ } history.replaceState(null, '', location.pathname); } else { try { schluessel = localStorage.getItem('zugang') || ''; } catch { /* egal */ } } laden(); };
+anmelden(); addEventListener('hashchange', () => { if (location.hash.length > 1) anmelden(); }); setInterval(() => { if (geladen && !document.hidden) laden(); }, 8000); addEventListener('focus', () => geladen && laden());
 }
